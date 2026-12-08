@@ -1,0 +1,12 @@
+q=3 c=0 X0=10000 N [10000,100000): share=0.33333 in-seed-class=1.0000 in-class-1-mod-3=0.0000
+q=3 c=0 X0=10000 N [100000,1000000): share=0.33333 in-seed-class=1.0000 in-class-1-mod-3=0.0000
+q=3 c=0 X0=10000 N [1000000,10000000): share=0.33333 in-seed-class=1.0000 in-class-1-mod-3=0.0000
+q=3 c=0 X0=10000 N [10000000,100000000): share=0.33333 in-seed-class=1.0000 in-class-1-mod-3=0.0000
+q=5 c=0 X0=10000 N [10000,100000): share=0.20000 in-seed-class=1.0000 in-class-1-mod-3=0.3333
+q=5 c=0 X0=10000 N [100000,1000000): share=0.20000 in-seed-class=1.0000 in-class-1-mod-3=0.3333
+q=5 c=0 X0=10000 N [1000000,10000000): share=0.20000 in-seed-class=1.0000 in-class-1-mod-3=0.3333
+q=5 c=0 X0=10000 N [10000000,100000000): share=0.20000 in-seed-class=1.0000 in-class-1-mod-3=0.3333
+q=11 c=0 X0=10000 N [10000,100000): share=0.09090 in-seed-class=1.0000 in-class-1-mod-3=0.3333
+q=11 c=0 X0=10000 N [100000,1000000): share=0.09091 in-seed-class=1.0000 in-class-1-mod-3=0.3333
+q=11 c=0 X0=10000 N [1000000,10000000): share=0.09091 in-seed-class=1.0000 in-class-1-mod-3=0.3333
+q=11 c=0 X0=10000 N [10000000,100000000): share=0.09091 in-seed-class=1.0000 in-class-1-mod-3=0.3333

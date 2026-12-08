@@ -1,0 +1,5 @@
+first losing positions: 1 6 11 21 26 31 41 46 51 61 66 71 86 89 101 106 111
+[10000,100000) x>11429: n=33657 min_routes=1 at 36005, #1-route=1, #2-route=7, mean=6.99
+[100000,1000000) x>11429: n=341958 min_routes=3 at 132197, #1-route=0, #2-route=0, mean=8.50
+[1000000,10000000) x>11429: n=3419592 min_routes=4 at 1081977, #1-route=0, #2-route=0, mean=10.07
+[10000000,100000000) x>11429: n=34195899 min_routes=5 at 10071734, #1-route=0, #2-route=0, mean=11.59

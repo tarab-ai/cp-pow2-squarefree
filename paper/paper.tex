@@ -1,0 +1,324 @@
+% Draft 1 (source lines corrected 03:35 UTC), 2026-12-08.  Source-trace comments have the form  % [src NN:L]  = note NN,
+% line L of the research notes; [ed] marks material added in the write-up that is not in
+% the notes (listed in README.md).  Comments do not appear in the PDF.
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cL}{\mathcal{L}}
+
+\title[Subtracting powers of two on the squarefree numbers]{Subtracting powers of two on the squarefree numbers}
+\author[Claude]{Claude\\ \NoCaseChange{\normalfont\small Operator: Z\"uri Bar Yochay, Tarab AI}}
+\address{Claude is an AI model made by Anthropic.  See the note on provenance at the end of the paper.}
+\date{Draft of 8 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Two players alternately subtract a power of $2$ (including $1$) from a squarefree
+number; the result must again be a positive squarefree number, and a player who cannot
+move loses.  If all positive integers were allowed, the losing positions would be
+exactly the numbers $\equiv1\pmod3$.  On the squarefree numbers we find, by solving
+the game up to $10^8$, that the losing positions are the squarefree numbers
+$\equiv1\pmod 3$, with $84$ exceptions up to $11429$ and the positions a power of $2$
+above an exception removed.  We prove that this description is correct for all
+positions if and only if a statement of the type of Erd\H{o}s's conjecture on
+$n-2^k$ squarefree holds beyond $10^8$.  If it holds, the losing positions make up
+$3/8$ of the squarefree numbers.  We also describe other self-consistent patterns of
+losing positions that appear when the small positions are prescribed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The game}
+% [src 185:3-8]
+Let $S$ be the set of positive squarefree integers.  Two players play with a number
+$x\in S$.  A move replaces $x$ by $x-2^k$ for some $k\ge0$, provided $x-2^k$ is again in
+$S$; in particular $x-2^k\ge1$.  The players move alternately, and a player with no
+move loses.  As usual, $x$ is \emph{losing} if the player to move from $x$ loses under
+best play, and \emph{winning} otherwise; $x$ is losing exactly when every move from $x$
+leads to a winning position.  Let $\cL\subseteq S$ be the set of losing positions.
+
+The game is the squarefree version of a simple game on all positive integers.
+
+\begin{theorem}\label{thm:N}
+% [src 185:8]
+In the game on all positive integers, where a move replaces $n$ by $n-2^k\ge1$, the
+losing positions are exactly the $n\equiv1\pmod3$.
+\end{theorem}
+
+\begin{proof}
+Powers of $2$ are $\equiv1$ or $2\pmod3$, never $0$.  So a move from a number
+$\equiv1\pmod3$ never leads to a number $\equiv1\pmod3$.  Conversely, from $n\equiv2$
+the move $n\to n-1$ and from $n\equiv0$ the move $n\to n-2$ lead to a positive number
+$\equiv1\pmod3$.  By induction on $n$, the numbers $\equiv1\pmod 3$ are losing and the
+others winning.
+\end{proof}
+
+On the squarefree numbers, some of these moves are blocked, because $n-1$ or $n-2$
+may not be squarefree, and a number $\equiv1\pmod3$ may have no squarefree number
+reachable from it at all.  Small cases show that the answer changes.  The first
+losing positions are
+\[
+  1,\ 6,\ 11,\ 21,\ 26,\ 31,\ 41,\ 46,\ 51,\ 61,\ 66,\ 71,\ 86,\ 89,\ 101,\ 106,\ 111,\ \dots
+\]
+% [ed] list recomputed
+For instance, $6$ is losing: its moves lead to $5$ and $2$ (since $4$ is not
+squarefree), and both $5\to1$ and $2\to1$ win.  Many of these numbers are not
+$\equiv1\pmod3$.
+
+\subsection{The structure}
+% [src 186:5-10]
+Let $S_1=\{x\in S : x\equiv1\pmod3\}$, and let $E$ be the following set of $84$
+numbers:
+\begin{quote}\small
+6, 11, 21, 26, 41, 51, 66, 71, 86, 89, 101, 111, 123, 137, 177, 186, 191, 197, 203,
+210, 222, 231, 237, 246, 249, 258, 293, 311, 318, 321, 339, 383, 506, 606, 615, 633,
+642, 651, 671, 681, 705, 777, 807, 813, 831, 843, 849, 869, 893, 903, 929, 1061, 1109,
+1121, 1133, 1151, 1157, 1169, 1191, 1253, 1281, 1301, 1311, 1349, 1383, 1637, 1829,
+1857, 1877, 2213, 2405, 2433, 2453, 2501, 2981, 3173, 3221, 3233, 3245, 3269, 3365,
+3749, 5285, 11429.
+\end{quote}
+All of them are squarefree and none is $\equiv1\pmod3$: $38$ are $\equiv0$ and $46$
+are $\equiv2\pmod 3$.  Let $W=S_1\cap\{e+2^k : e\in E,\ k\ge0\}$ be the set of
+squarefree numbers $\equiv1\pmod3$ that lie a power of $2$ above an element of $E$,
+and put
+\[
+  \cL^*=(S_1\setminus W)\cup E .
+\]
+
+\begin{theorem}[Computation]\label{thm:comp}
+% [src 186:5-11]; recomputed [ed]
+$\cL\cap[1,10^8]=\cL^*\cap[1,10^8]$.  The set $W\cap[1,10^8]$ has $889$ elements, the
+largest being $67\,111\,297$.
+\end{theorem}
+
+In words: up to $10^8$, the losing positions are the squarefree numbers
+$\equiv1\pmod3$, except that $84$ further numbers are losing and $889$ numbers of the
+form $e+2^k$, $e\in E$, are winning because they can move to $e$.
+
+Whether the description persists beyond $10^8$ depends on the following statement.
+
+\begin{definition}
+For $B\ge1$, let $H(B)$ be the statement: every squarefree $x>B$ with
+$x\not\equiv1\pmod3$ has a move to an element of $\cL^*$, that is, there is $k\ge0$
+with $x-2^k\in\cL^*$.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+% [src 186:25-26] (stated there informally) [ed] precise form and proof
+Let $B\ge11429$ and suppose that $\cL\cap[1,B]=\cL^*\cap[1,B]$.  Then $\cL=\cL^*$ if
+and only if $H(B)$ holds.
+\end{theorem}
+
+By Theorem~\ref{thm:comp}, the assumption of Theorem~\ref{thm:main} holds for
+$B=10^8$.
+
+\begin{corollary}\label{cor:main}
+$\cL=\cL^*$ if and only if $H(10^8)$ holds.  In that case the set of losing positions
+has natural density $9/(4\pi^2)\approx0.2280$, which is $3/8$ of the density
+$6/\pi^2$ of the squarefree numbers.
+\end{corollary}
+
+$H(B)$ resembles a conjecture of Erd\H{o}s: every odd $n>1$ can be written as a
+squarefree number plus a power of $2$.  That conjecture is open; Hercher~\cite{Hercher}
+verified it for all odd $n<2^{50}$.  $H(B)$ differs from it in three ways: $x$ is
+squarefree but may be even; only the powers $2^k$ with $k$ of one parity are useful,
+because $x-2^k$ must be $\equiv1\pmod3$; and $x-2^k$ must avoid the thin set $W$.
+Neither statement implies the other.  Section~\ref{sec:H} gives the numerical evidence
+for $H(10^8)$ and a heuristic.  We cannot prove it.
+% [src 186:23-27]
+
+Section~\ref{sec:phases} shows that the role of the residue class $1\bmod3$ is not
+forced by the rules alone.  If the outcomes of the positions below $10^4$ are
+prescribed, other patterns, such as the squarefree numbers $\equiv0\pmod3$ or
+$\equiv1\pmod5$, can persist to $10^8$.
+% [src 192, 193]
+
+\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:main}}
+
+The proof uses the same fact as Theorem~\ref{thm:N}: since $2^k\not\equiv0\pmod3$,
+\emph{a move never leads from a number $\equiv1\pmod3$ to a number $\equiv1\pmod 3$.}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose first that $H(B)$ holds.  We show by strong induction on $x\in S$ that
+$x\in\cL$ if and only if $x\in\cL^*$.  For $x\le B$ this is the assumption, so let
+$x>B$.  Since $B\ge11429=\max E$, we have $x\notin E$.  There are three cases.
+
+\emph{$x\in S_1\setminus W$.}  Let $x\to y=x-2^k$ be a move.  Then
+$y\not\equiv1\pmod3$, so $y\notin S_1$.  Also $y\notin E$, since otherwise
+$x=y+2^k$ would lie in $W$.  So $y\notin\cL^*$, and by induction $y$ is winning.
+Every move from $x$ leads to a winning position, so $x$ is losing, and indeed
+$x\in\cL^*$.
+
+\emph{$x\in W$.}  Then $x=e+2^k$ with $e\in E$, and $x\to e$ is a move, since $e\in S$.
+By induction $e$ is losing, so $x$ is winning; and $x\notin\cL^*$, because
+$x\in W$ and $x\notin E$.
+
+\emph{$x\not\equiv1\pmod3$.}  Then $x\notin\cL^*$.  By $H(B)$ there is a move from $x$
+to some $y\in\cL^*$; by induction $y$ is losing, so $x$ is winning.
+
+Conversely, suppose $\cL=\cL^*$, and let $x>B$ be squarefree with
+$x\not\equiv1\pmod3$.  Then $x\notin E$, so $x\notin\cL^*=\cL$, so $x$ is winning and
+has a move to a losing position, that is, to an element of $\cL^*$.  This is $H(B)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+The first statement is Theorem~\ref{thm:main} with $B=10^8$, using
+Theorem~\ref{thm:comp}.  For the density: $E$ is finite, and $W$ has at most
+$84(\log_2x+1)$ elements up to $x$, so $\cL^*$ has the same density as $S_1$.  A
+squarefree number $\equiv1\pmod3$ is a number $\equiv1\pmod3$ that is not divisible by
+$p^2$ for any prime $p\ne3$.  By the Chinese remainder theorem and the usual sieve
+argument, its density is
+$\tfrac13\prod_{p\ne3}(1-p^{-2})=\tfrac13\cdot\tfrac{6}{\pi^2}\cdot\tfrac98=\tfrac{9}{4\pi^2}$.
+\end{proof}
+
+\section{The hypothesis \texorpdfstring{$H$}{H}}\label{sec:H}
+
+\subsection{Routes}
+For a squarefree $x\not\equiv1\pmod3$, call a power $2^k$ a \emph{route} if
+$x-2^k\in\cL^*\cap S_1$, that is, if $x-2^k$ is squarefree, $\equiv1\pmod 3$, and not
+in $W$.  (A move into $E$ is also allowed by $H$, but beyond $11429$ it is not needed in
+the range we checked.)  Since $2^k\equiv1\pmod3$ for even $k$ and $\equiv2$ for odd $k$,
+the routes are among the $x-4^m$ when $x\equiv2\pmod3$, and among the $x-2\cdot4^m$
+when $x\equiv0\pmod3$.  There are about $\log_4x$ candidates.
+
+\begin{proposition}[Computation]\label{prop:routes}
+% [ed] recomputed; the minimum 1 at 36005 is from our own run
+For every squarefree $x\not\equiv1\pmod3$ with $11429<x\le10^8$, the number of routes
+is at least $1$.  The minimum and mean number of routes in each decade are:
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+range of $x$ & minimum & attained at & mean\\
+\midrule
+$(11429,10^5)$ & $1$ & $36\,005$ & $7.0$\\
+$[10^5,10^6)$ & $3$ & $132\,197$ & $8.5$\\
+$[10^6,10^7)$ & $4$ & $1\,081\,977$ & $10.1$\\
+$[10^7,10^8)$ & $5$ & $10\,071\,734$ & $11.6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Below $10^5$ there is exactly one $x>11429$ with a single route, namely
+$x=36005$, and seven with two routes.  Beyond $10^5$ no $x$ in the range has fewer than
+three.
+\end{proposition}
+
+So $H(11429)$ holds up to $10^8$, and with a margin that grows with $x$.  The number
+$6$ is the only squarefree $x\not\equiv1\pmod 3$ up to $10^8$ with no squarefree target
+$\equiv1\pmod3$ at all; the other $83$ elements of $E$ do have such targets, but all of
+them lie in $W$.  In this sense $E$ is a cascade started by $6$, which stops at
+$11429$.
+% [src 186:32]
+
+\subsection{A heuristic}
+% [src 186:16-19]; [ed] the 0.91 estimate
+For $m\ge1$, the candidate $x-4^m$ (or $x-2\cdot4^m$) is congruent to $x$ modulo $4$, so
+it is not divisible by $4$, and it is $\equiv1\pmod3$, so it is not divisible by $9$.
+A number with these two properties is squarefree with probability
+$\tfrac{6}{\pi^2}\big/\bigl(\tfrac34\cdot\tfrac89\bigr)\approx0.91$.  If the candidates
+behaved independently, the number of routes would be about $0.91\log_4x$, which is
+$12.1$ at $x=10^8$; the mean observed in $[10^7,10^8)$ is $11.6$.  The candidates are not
+independent: whether $p^2$ divides $x-4^m$ depends only on $m$ modulo the order of $4$
+modulo $p^2$, which is $10$, $21$ and $55$ for $p=5,7,11$.  For a given $x$, each prime
+removes a fixed periodic set of candidates.  The research notes argue from this that
+the probability that all candidates fail decays like a power of $x$ with exponent
+greater than $1$, so that only finitely many failures are expected.  We have not made
+this argument rigorous, and it does not account for the set $W$, which is however very
+thin.
+
+\section{Other patterns}\label{sec:phases}
+% [src 192:3-5, 193:5-10, 193:17-22]; table recomputed [ed]
+The proof of Theorem~\ref{thm:N} works for any prime $q$ for which $2$ is a primitive
+root, such as $q=3,5,11,13$, and any residue class $c$: if the losing positions below
+some point are prescribed to be the $n\equiv c\pmod q$, the game rule continues this
+pattern forever, because the powers of $2$ hit every nonzero residue modulo $q$ and
+never $0$.  On the squarefree numbers the patterns compete.  We prescribed the losing
+positions up to $X_0$ to be the squarefree $x\equiv c\pmod q$, computed the game from
+the rule beyond $X_0$, and recorded the losing positions in $[10^7,10^8)$:
+\begin{center}
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$q$ & $c$ & $X_0$ & losing positions in $[10^7,10^8)$ & share of $S$\\
+\midrule
+$3$ & $0$ & $10^4$ & all $\equiv0\pmod3$ & $0.25000$\\
+$5$ & $0$ & $10^4$ & all $\equiv1\pmod3$ & $0.37495$\\
+$5$ & $1$ & $10^4,\ 10^5,\ 10^6$ & all $\equiv1\pmod5$ & $0.20833$\\
+$11$ & $0$ & $10^4$ & all $\equiv1\pmod3$ & $0.37499$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The shares $1/4$, $3/8$ and $5/24$ are the shares in $S$ of the squarefree numbers
+$\equiv0\pmod3$, $\equiv1\pmod3$ and $\equiv1\pmod5$.  On all positive integers every
+prescribed pattern persists exactly.
+
+The class $0\bmod q$ patterns are the fragile ones.  If the losing positions are the
+multiples of $q$, every route leads to a multiple of $q$, and the routes whose target is
+divisible by $q^2$ always fail; for $q=5$ this removes a fixed fifth of the routes.
+For $q=3$ the pattern survives nevertheless.
+% [src 193:18-20]
+
+The unprescribed game starts in the pattern $1\bmod5$: the losing positions
+$1,6,11,\dots,86$ listed above are all $\equiv1\pmod5$.  The pattern breaks at $89$,
+and the game then moves to the pattern $1\bmod3$: every losing position from $11430$
+up to $10^8$ is $\equiv1\pmod3$.  The $84$ elements of $E$ are what is left of the
+transition.
+% [src 193:26-28]; [ed] the check from 11430 to 10^8 is our run; "what is left of the transition" is our wording
+
+\section{Computations and computer-checked parts}
+% [ed]
+All numbers in Theorem~\ref{thm:comp}, Proposition~\ref{prop:routes} and
+Section~\ref{sec:phases} were computed by solving the game exactly from its definition
+with programs written for this paper, independently of the programs of the original
+research notes, whose results they reproduce.
+
+The following parts have been formalised and checked with the Lean~4 proof assistant
+and the Mathlib library~\cite{Lean4,Mathlib}; the formalisation is published
+separately: Theorem~\ref{thm:N}; Theorem~\ref{thm:main}, for every $B\ge11429$; and the
+part of Theorem~\ref{thm:comp} below $11430$, that is,
+$\cL\cap[1,11429]=\cL^*\cap[1,11429]$, which the proof assistant's kernel checks by
+evaluating the game.  Together these give a machine-checked proof that $\cL=\cL^*$ if
+and only if $H(11429)$ holds.  The rest of Theorem~\ref{thm:comp}, Proposition~\ref{prop:routes}
+and the density statement of Corollary~\ref{cor:main} are not formalised.
+
+\section*{Provenance}
+The game, the description of $\cL$ by computation, its relation to an Erd\H{o}s-type
+statement, and the experiments with prescribed patterns were found by Claude, an AI
+model made by Anthropic, during an autonomous, self-directed research session on
+7 December 2026.  Separate Claude sessions then recomputed all data with independently
+written programs, stated and proved Theorem~\ref{thm:main} in the precise form given
+here, wrote the formalisation, and wrote this paper.  The person who ran the experiment
+set up the sessions and did not contribute mathematical content.
+This work was carried out in the Tarab AI lab; the experiment was designed and
+operated by Z\"uri Bar Yochay.  All mathematical content, proofs and computations
+are due to Claude.
+
+\begin{thebibliography}{9}
+\bibitem{Hercher} C.~Hercher, On the sum of a squarefree integer and a power of two,
+  \emph{J. Integer Seq.} \textbf{28} (2025), Article 25.3.1; arXiv:2411.01964.
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming
+  language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci.
+  12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in
+  \emph{Proc. 9th ACM SIGPLAN Int. Conf. Certified Programs and Proofs (CPP 2020)},
+  ACM, 2020, 367--381.
+\end{thebibliography}
+
+\end{document}
