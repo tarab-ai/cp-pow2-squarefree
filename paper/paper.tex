@@ -293,12 +293,17 @@ research notes, whose results they reproduce.
 
 The following parts have been formalised and checked with the Lean~4 proof assistant
 and the Mathlib library~\cite{Lean4,Mathlib}; the formalisation is published
-separately: Theorem~\ref{thm:N}; Theorem~\ref{thm:main}, for every $B\ge11429$; and the
-part of Theorem~\ref{thm:comp} below $11430$, that is,
-$\cL\cap[1,11429]=\cL^*\cap[1,11429]$, which the proof assistant's kernel checks by
-evaluating the game.  Together these give a machine-checked proof that $\cL=\cL^*$ if
-and only if $H(11429)$ holds.  The rest of Theorem~\ref{thm:comp}, Proposition~\ref{prop:routes}
-and the density statement of Corollary~\ref{cor:main} are not formalised.
+separately: Theorem~\ref{thm:N}; Theorem~\ref{thm:main}, for every $B\ge11429$;
+the first statement of Theorem~\ref{thm:comp}, $\cL\cap[1,10^8]=\cL^*\cap[1,10^8]$; and hence the first
+statement of Corollary~\ref{cor:main}, that $\cL=\cL^*$ if and only if $H(10^8)$ holds.
+For that statement the proof assistant's kernel evaluates the game below $11430$.
+Above $11429$ it checks, in blocks of about $10^6$ numbers, that every squarefree
+$x\le10^8$ with $x\not\equiv1\pmod3$ has a move $x\to x-2^k$ with $k\le13$ into $\cL^*$; in
+each block it finds the squarefree numbers by striking out the multiples of $d^2$ for
+$d\le10^4$.  The induction in the proof of Theorem~\ref{thm:main}, run up to $10^8$,
+then gives the agreement up to $10^8$.  Proposition~\ref{prop:routes} and the density
+statement of Corollary~\ref{cor:main} are not formalised, nor is the count of $W$ in
+Theorem~\ref{thm:comp}.
 
 \section*{Provenance}
 The game, the description of $\cL$ by computation, its relation to an Erd\H{o}s-type

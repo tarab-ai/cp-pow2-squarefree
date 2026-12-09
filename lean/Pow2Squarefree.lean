@@ -5,7 +5,7 @@ import Mathlib
 
 Formalisation for the paper "Subtracting powers of two on the squarefree numbers":
 * `theorem_N`: Theorem 1, the game on all positive integers;
-* `main`: Theorem 3, for every `B ≥ 11429`: if the losing set agrees with `L*` up to `B`,
+* `main`: Theorem 4, for every `B ≥ 11429`: if the losing set agrees with `L*` up to `B`,
   then it agrees everywhere if and only if `H B` holds;
 * `agree_11429`: the losing set agrees with `L*` on `[1, 11429]`, checked by kernel
   evaluation of the game (`decide +kernel`, in twelve chunks);
@@ -100,7 +100,7 @@ theorem E_sq (e : ℕ) (he : e ∈ E) : Squarefree e := by
   obtain ⟨h0, hle, -, hs⟩ := E_facts e he
   exact sqf_sound e h0 (by omega) hs
 
-/-- **Theorem 3.** Let `B ≥ 11429` and suppose that `SLose` and `L*` agree on the
+/-- **Theorem 4.** Let `B ≥ 11429` and suppose that `SLose` and `L*` agree on the
 squarefree numbers in `[1, B]`. Then they agree everywhere if and only if `H B` holds. -/
 theorem main (B : ℕ) (hB : 11429 ≤ B)
     (hlow : ∀ x, 0 < x → x ≤ B → Squarefree x → (SLose x ↔ Lstar x)) :
