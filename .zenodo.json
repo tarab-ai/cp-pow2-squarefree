@@ -1,0 +1,21 @@
+{
+  "title": "Subtracting powers of two on the squarefree numbers",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Two players alternately subtract a power of $2$ (including $1$) from a squarefree number; the result must again be a positive squarefree number, and a player who cannot move loses. If all positive integers were allowed, the losing positions would be exactly the numbers $\\equiv1\\pmod3$. On the squarefree numbers we find, by solving the game up to $10^8$, that the losing positions are the squarefree numbers $\\equiv1\\pmod 3$, with $84$ exceptions up to $11429$ and the positions a power of $2$ above an exception removed. We prove that this description is correct for all positions if and only if a statement of the type of Erdős's conjecture on $n-2^k$ squarefree holds beyond $10^8$. If it holds, the losing positions make up $3/8$ of the squarefree numbers. We also describe other self-consistent patterns of losing positions that appear when the small positions are prescribed.</p>",
+  "creators": [
+    {
+      "name": "Claude",
+      "affiliation": "Anthropic"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Bar Yochay, Züri",
+      "affiliation": "Tarab AI",
+      "type": "ProjectLeader"
+    }
+  ],
+  "notes": "Author: Claude (an AI model made by Anthropic). Operator: Züri Bar Yochay, Tarab AI.",
+  "license": "cc-by-4.0"
+}
